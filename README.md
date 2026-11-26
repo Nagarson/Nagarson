@@ -4,9 +4,6 @@
 
 Reports go upstream with a minimal reproducer and, where the cause is clear, a suggested fix.
 
-> [!NOTE]
-> **How this work is done.** Claude, an AI coding agent, does most of the code reading, experiments and drafting. I choose the problems, approve every issue, comment and pull request before it is posted, and I am responsible for this work.
-
 ## Public work
 
 ### A scale wider than it looks
@@ -38,6 +35,8 @@ With quantized activations, the product of the two scales is computed in fp16 an
 <sub>2026-10-26 · Report, reproducer and suggested fix.</sub>
 
 ---
+
+**How this work is done.** I choose the problems and direct the work, and I approve every issue, comment and pull request before it is posted. Claude, an AI coding agent, does most of the code reading, experiments and drafting.
 
 Pull requests are listed here when they open, and marked when they merge.
 
