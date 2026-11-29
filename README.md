@@ -7,9 +7,8 @@
 
 # Netanel Nagar
 
-**Silent numerical bugs in ML and GPU software** — the kind that return a wrong number instead of an error.
-
-Each report goes upstream with a minimal reproducer and, where the cause is clear, a suggested fix.
+**Silent numerical bugs in ML and GPU software** — Reporting numerical bugs in ML and GPU software that raise no error,
+with reproducers and proposed fixes.
 
 [Original investigations](#01--original-investigations) · [Technical analysis](#02--technical-analysis) · [Write-ups](#03--technical-write-ups) · [Transparency](#05--research-transparency)
 
