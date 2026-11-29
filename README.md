@@ -39,7 +39,16 @@ With quantized activations, the product of the two scales is computed in FP16 an
 
 ## 02 / Technical analysis
 
-Analysis of existing upstream reports.
+Analysis of existing upstream reports, and fixes for them.
+
+### BatchNorm settings reset to defaults
+
+**PyTorch / AO** · [PR #5173](https://github.com/pytorch/ao/pull/5173) · **Open**, awaiting review
+
+In PT2E quantization, a BatchNorm's custom `eps` and `momentum` are replaced with the defaults in QAT prepare and convert and on train/eval switches, with no warning.
+
+- **Contribution:** a fix with new tests (2026-11-29) for PhilCuriosity's report [#4107](https://github.com/pytorch/ao/issues/4107). Its train/eval part takes the approach of NoiceHax's [#4758](https://github.com/pytorch/ao/pull/4758) and is close to amanyagami's [#4790](https://github.com/pytorch/ao/pull/4790), two open pull requests that the PR credits.
+- **Checked on:** CPU, with the PR's repro and tests. Not run on a GPU.
 
 ### A scale wider than it looks
 
