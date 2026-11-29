@@ -41,6 +41,15 @@ With quantized activations, the product of the two scales is computed in FP16 an
 
 Analysis of existing upstream reports, and fixes for them.
 
+### NemotronH experts not merged on load
+
+**NVIDIA NeMo / Automodel** · [PR #4985](https://github.com/NVIDIA-NeMo/Automodel/pull/4985) · **Open**, awaiting review
+
+With `force_hf: true`, a Hugging Face NemotronH MoE checkpoint is loaded without merging its per-expert tensors into the grouped expert parameters. On current main the load fails with an error; in the build used in the report, the routed experts stayed at random init with no error.
+
+- **Contribution:** a fix with a new test (2026-11-29) for thejoecrabtree's report [#4357](https://github.com/NVIDIA-NeMo/Automodel/issues/4357), which found the cause and proposed this change.
+- **Checked on:** CPU, with the PR's new test. Not run on a GPU or on the report's 30B checkpoint.
+
 ### BatchNorm settings reset to defaults
 
 **PyTorch / AO** · [PR #5173](https://github.com/pytorch/ao/pull/5173) · **Open**, awaiting review
