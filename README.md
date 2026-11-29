@@ -29,7 +29,7 @@ The INT8 zero-point correction is subtracted after a cast to FP16, where both te
 
 ### FP16 underflow in a scale product
 
-**Hugging Face / Optimum Quanto** · [#444](https://github.com/huggingface/optimum-quanto/issues/444) · **Open**, marked stale by the repository's bot on 2026-11-26
+**Hugging Face / Optimum Quanto** · [#444](https://github.com/huggingface/optimum-quanto/issues/444) · **Closed** by its author as not planned on 2026-11-29 (the library is in maintenance mode); not fixed
 
 With quantized activations, the product of the two scales is computed in FP16 and underflows, giving lossy or all-zero output columns.
 
