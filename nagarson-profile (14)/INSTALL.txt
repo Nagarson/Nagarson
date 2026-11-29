@@ -1,3 +1,0 @@
-Merge these files into the existing Nagarson/Nagarson repository, preserving all other files. Do not delete assets/hero-light.svg, assets/hero-dark.svg, assets/make_hero.py or writeups/2026-11-ao5026.md; the README links to them.
-Review git status and git diff, then stage README.md and the new hero GIFs, static PNGs and make_iridescent_hero.py explicitly. Commit: feat(profile): introduce iridescent Fluid Computation identity
-The upstream statuses are carried over from the supplied README, not independently checked. The animated artwork is a procedural approximation of the visual reference, not a photorealistic 3D render. Regeneration requires Python, numpy, opencv-python, Pillow and DejaVu fonts (system paths in script).

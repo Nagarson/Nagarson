@@ -85,8 +85,4 @@ I choose the problems and direct the work, and I approve every issue, comment an
 
 CPU emulation, GPU execution and code reading are identified separately in each investigation. Original reports and analysis of existing reports are presented separately.
 
-<sub>Statuses are as recorded in the supplied README on 2026-11-26. Pull requests are listed when they open and marked when they merge. The animated hero is conceptual artwork, not experimental data. Static alternatives: <a href="assets/hero-light-static.png">light</a> / <a href="assets/hero-dark-static.png">dark</a>.</sub>
-
----
-
-<p align="center"><strong>NAGARSON.</strong><br><sub>FLUID COMPUTATION / IRIDESCENT EDITION</sub></p>
+<sub>Statuses checked on 2026-11-29. Pull requests are listed when they open and marked when they merge. The animated hero is conceptual artwork, not experimental data. Static alternatives: <a href="assets/hero-light-static.png">light</a> / <a href="assets/hero-dark-static.png">dark</a>.</sub>
