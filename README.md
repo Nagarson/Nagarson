@@ -43,12 +43,12 @@ Analysis of existing upstream reports, and fixes for them.
 
 ### NemotronH experts not merged on load
 
-**NVIDIA NeMo / Automodel** · [PR #4985](https://github.com/NVIDIA-NeMo/Automodel/pull/4985) · **Open**, awaiting review
+**NVIDIA NeMo / Automodel** · [PR #4985](https://github.com/NVIDIA-NeMo/Automodel/pull/4985) · **Open**, revised on 2026-11-30 after review; awaiting re-review
 
 With `force_hf: true`, a Hugging Face NemotronH MoE checkpoint is loaded without merging its per-expert tensors into the grouped expert parameters. On current main the load fails with an error; in the build used in the report, the routed experts stayed at random init with no error.
 
-- **Contribution:** a fix with a new test (2026-11-29) for thejoecrabtree's report [#4357](https://github.com/NVIDIA-NeMo/Automodel/issues/4357), which found the cause and proposed this change.
-- **Checked on:** CPU, with the PR's new test. Not run on a GPU or on the report's 30B checkpoint.
+- **Contribution:** a fix with new tests (2026-11-29, revised 2026-11-30) for thejoecrabtree's report [#4357](https://github.com/NVIDIA-NeMo/Automodel/issues/4357), which found the cause and proposed this change. The revision follows HuiyingLi's [review](https://github.com/NVIDIA-NeMo/Automodel/pull/4985#pullrequestreview-6104536087): it takes the approach proposed there and adds that review's test and test changes.
+- **Checked on:** CPU, with the PR's tests. Not run on the report's 30B checkpoint.
 
 ### BatchNorm settings reset to defaults
 
@@ -102,4 +102,4 @@ I choose the problems and direct the work, and I approve every issue, comment an
 
 CPU emulation, GPU execution and code reading are identified separately in each investigation. Original reports and analysis of existing reports are presented separately.
 
-<sub>Statuses checked on 2026-11-29. Pull requests are listed when they open and marked when they merge. The animated hero is conceptual artwork, not experimental data. Static alternatives: <a href="assets/hero-light-static.png">light</a> / <a href="assets/hero-dark-static.png">dark</a>.</sub>
+<sub>Statuses checked on 2026-11-30. Pull requests are listed when they open and marked when they merge. The animated hero is conceptual artwork, not experimental data. Static alternatives: <a href="assets/hero-light-static.png">light</a> / <a href="assets/hero-dark-static.png">dark</a>.</sub>
