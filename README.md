@@ -16,6 +16,15 @@ with reproducers and proposed fixes.
 
 ## 01 / Original investigations
 
+### FP8 scale changed for a module that did not run
+
+**NVIDIA / Transformer Engine** · [PR #3966](https://github.com/NVIDIA/TransformerEngine/pull/3966) · **Merged** into main on 2026-12-01, closing [#3965](https://github.com/NVIDIA/TransformerEngine/issues/3965)
+
+In FP8 delayed scaling, when the current amax was zero (a module that did not run that step), the unfused update (`NVTE_UNFUSED_FP8_UPDATE=1`, or a callable recipe algorithm) rotated the amax history and, with `max`, recomputed the scale from older entries. The default fused update keeps both, as the docs describe.
+
+- **Contribution:** report and fix (2026-11-30). The merged change is the fix's code; a maintainer removed its new test and a code comment before merging.
+- **Checked on:** one RTX 4090, TE 2.21.0 from PyPI: the report's comparison, and the PR's test without and with the fix (the patch applied to the installed package).
+
 ### FP16 overflow before cancellation
 
 **PyTorch / AO** · [#5026](https://github.com/pytorch/ao/issues/5026) · **Open**, fix in review in [#5035](https://github.com/pytorch/ao/pull/5035)
@@ -43,7 +52,7 @@ Analysis of existing upstream reports, and fixes for them.
 
 ### NemotronH experts not merged on load
 
-**NVIDIA NeMo / Automodel** · [PR #4985](https://github.com/NVIDIA-NeMo/Automodel/pull/4985) · **Open**, revised on 2026-11-30 after review; awaiting re-review
+**NVIDIA NeMo / Automodel** · [PR #4985](https://github.com/NVIDIA-NeMo/Automodel/pull/4985) · **Open**, revised on 2026-11-30 after review; a second review that day found nothing to change; not merged yet
 
 With `force_hf: true`, a Hugging Face NemotronH MoE checkpoint is loaded without merging its per-expert tensors into the grouped expert parameters. On current main the load fails with an error; in the build used in the report, the routed experts stayed at random init with no error.
 
@@ -67,6 +76,7 @@ With FP8 current scaling, one amax covers the whole tensor, so one token's FP8 v
 
 - **Contribution:** a comment on jeromeku's report (2026-11-25), with links to the code and docs, and a question on scope: expected behaviour, or a bug to track apart from [#3865](https://github.com/NVIDIA/TransformerEngine/pull/3865), which covers only the MXFP8 V-scale path?
 - **Checked on:** a CPU emulation of both paths in the issue, and code reading. Not run on a GPU.
+- **Docs PR:** [#3961](https://github.com/NVIDIA/TransformerEngine/pull/3961) (2026-11-30), a short paragraph on what one amax covers. **Closed** by a maintainer the same day, not merged: it did not clarify much; the team will first look into how it handles token leaks under quantization and has not yet decided how the docs will cover it.
 
 ### Configuration lost in conversion
 
@@ -90,7 +100,7 @@ Layers excluded with `ignore=` stay quantized, but their quantization config is 
   <img src="assets/hero-light.svg" width="100%" alt="Mathematical plot comparing the spacing of neighbouring representable values in FP16 and BF16.">
 </picture>
 
-<sub>This plot is not a measurement: it plots the gap between neighbouring values in the FP16 and BF16 formats themselves, computed by <a href="assets/make_hero.py">assets/make_hero.py</a>. Across FP16's normal range, that gap is 8x smaller than in BF16, but FP16 stops at 65504. The first bug above sits near that boundary.</sub>
+<sub>This plot is not a measurement: it plots the gap between neighbouring values in the FP16 and BF16 formats themselves, computed by <a href="assets/make_hero.py">assets/make_hero.py</a>. Across FP16's normal range, that gap is 8x smaller than in BF16, but FP16 stops at 65504. The FP16 overflow above sits near that boundary.</sub>
 
 ---
 
@@ -102,4 +112,4 @@ I choose the problems and direct the work, and I approve every issue, comment an
 
 CPU emulation, GPU execution and code reading are identified separately in each investigation. Original reports and analysis of existing reports are presented separately.
 
-<sub>Statuses checked on 2026-11-30. Pull requests are listed when they open and marked when they merge. The animated hero is conceptual artwork, not experimental data. Static alternatives: <a href="assets/hero-light-static.png">light</a> / <a href="assets/hero-dark-static.png">dark</a>.</sub>
+<sub>Statuses checked on 2026-12-01. Pull requests are listed when they open and marked when they merge. The animated hero is conceptual artwork, not experimental data. Static alternatives: <a href="assets/hero-light-static.png">light</a> / <a href="assets/hero-dark-static.png">dark</a>.</sub>
